@@ -18,7 +18,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-judge = []  # LLM judge extra (provider client added in Phase 4)
+judge = ["anthropic>=0.40"]  # default LLM-judge backend (Anthropic Messages API)
 html = []   # self-contained HTML report (Phase 4)
 dev = ["pytest>=8.0", "ruff>=0.5"]
 
