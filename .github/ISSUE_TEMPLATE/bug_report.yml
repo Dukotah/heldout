@@ -1,0 +1,51 @@
+name: Bug report
+description: Something in Heldout behaved incorrectly.
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for the report. The more precisely we can reproduce it, the faster it gets fixed.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what did Heldout do instead?
+      placeholder: I ran `heldout run` and ...
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Ideally the exact commands plus a minimal config/dataset.
+      placeholder: |
+        1. heldout init
+        2. edit holdout.yaml to ...
+        3. heldout run
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Relevant config (holdout.yaml)
+      render: yaml
+  - type: textarea
+    id: output
+    attributes:
+      label: Output / traceback
+      render: shell
+  - type: input
+    id: version
+    attributes:
+      label: Heldout version
+      description: Output of `heldout version`.
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version & OS
+      placeholder: "3.11 on macOS 14"
+    validations:
+      required: true
