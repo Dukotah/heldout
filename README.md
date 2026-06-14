@@ -1,5 +1,11 @@
 # Heldout
 
+> **Your agent passed its tests. So did the student who saw the exam the night before.**
+
+[![PyPI](https://img.shields.io/pypi/v/heldout.svg)](https://pypi.org/project/heldout/)
+[![CI](https://github.com/copperbaytech/heldout/actions/workflows/ci.yml/badge.svg)](https://github.com/copperbaytech/heldout/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+
 **The fair exam for AI agents.** Heldout tells you whether your agent actually *generalized* — or just *memorized the test cases you tuned it against*.
 
 Most teams evaluate an agent on a handful of cases they also used while building it, watch them go green, and ship. That proves almost nothing: it's a student who saw the exam the night before. Heldout hides part of your cases (the **holdout** split), runs your agent on those plus harmless variations, and reports an **overfit gap** — the honest difference between "looks done" and "is done." Then it remembers your last good run and **gates CI** so a regression can't ship.

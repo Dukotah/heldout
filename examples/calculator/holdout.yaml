@@ -1,0 +1,26 @@
+# A real, generalizing agent reached through the SHELL adapter and scored with
+# the NUMERIC grader. The solver computes the answer rather than memorizing it,
+# so it should generalize to the holdout split and shrug off perturbations.
+adapter:
+  type: shell
+  command: "python solver.py"
+dataset:
+  paths: ["cases/*.yaml"]
+grader:
+  type: numeric
+  tolerance: 0.000001
+perturbations:
+  - irrelevant_context
+split:
+  seed: 42
+  holdout: 0.30
+run:
+  workers: 4
+  timeout_seconds: 30
+storage:
+  db_path: ".holdout/runs.db"
+thresholds:
+  overfit_gap: 0.15
+  brittleness: 0.20
+  regression_tolerance: 0.05
+  min_holdout_cases: 5

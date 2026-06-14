@@ -1,0 +1,80 @@
+- id: add-001
+  input: "What is 14 + 9?"
+  expect: 23
+  tags: [add]
+- id: add-002
+  input: "What is 120 + 35?"
+  expect: 155
+  tags: [add]
+- id: add-003
+  input: "What is 7 + 8?"
+  expect: 15
+  tags: [add]
+- id: add-004
+  input: "What is 256 + 44?"
+  expect: 300
+  tags: [add]
+- id: sub-001
+  input: "What is 50 - 18?"
+  expect: 32
+  tags: [sub]
+- id: sub-002
+  input: "What is 1000 - 1?"
+  expect: 999
+  tags: [sub]
+- id: sub-003
+  input: "What is 42 - 42?"
+  expect: 0
+  tags: [sub]
+- id: sub-004
+  input: "What is 7 - 12?"
+  expect: -5
+  tags: [sub]
+- id: mul-001
+  input: "What is 6 * 7?"
+  expect: 42
+  tags: [mul]
+- id: mul-002
+  input: "What is 12 * 12?"
+  expect: 144
+  tags: [mul]
+- id: mul-003
+  input: "What is 25 * 4?"
+  expect: 100
+  tags: [mul]
+- id: mul-004
+  input: "What is 9 * 0?"
+  expect: 0
+  tags: [mul]
+- id: div-001
+  input: "What is 100 / 4?"
+  expect: 25
+  tags: [div]
+- id: div-002
+  input: "What is 81 / 9?"
+  expect: 9
+  tags: [div]
+- id: div-003
+  input: "What is 144 / 12?"
+  expect: 12
+  tags: [div]
+- id: div-004
+  input: "What is 60 / 5?"
+  expect: 12
+  tags: [div]
+- id: mix-001
+  input: "Compute the total of 33 + 67 please."
+  expect: 100
+  tags: [add]
+- id: mix-002
+  input: "How much is 200 - 75?"
+  expect: 125
+  tags: [sub]
+- id: mix-003
+  input: "Find the product 8 * 11."
+  expect: 88
+  tags: [mul]
+- id: mix-004
+  input: "Divide it out: 90 / 6."
+  expect: 15
+  tags: [div]
