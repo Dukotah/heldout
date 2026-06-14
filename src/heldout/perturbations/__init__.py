@@ -62,8 +62,10 @@ class Reorder(Perturbation):
         return case.model_copy(update={"id": f"{case.id}::reorder", "input": mutated})
 
 
+from heldout.perturbations.synonyms import Synonyms  # noqa: E402
+
 _REGISTRY: dict[str, type[Perturbation]] = {
-    p.name: p for p in (IrrelevantContext, Whitespace, Reorder)
+    p.name: p for p in (IrrelevantContext, Whitespace, Reorder, Synonyms)
 }
 
 

@@ -75,6 +75,14 @@ def build_grader(spec: dict[str, Any]) -> Grader:
         return RegexGrader()
     if kind == "numeric":
         return NumericGrader(spec.get("tolerance", 1e-6))
+    if kind == "json":
+        from heldout.graders.extra import JsonGrader
+
+        return JsonGrader(subset=spec.get("subset", False))
+    if kind == "callable":
+        from heldout.graders.extra import CallableGrader
+
+        return CallableGrader(spec["target"])
     if kind == "llm_judge":
         from heldout.graders.llm_judge import DEFAULT_JUDGE_MODEL, LlmJudgeGrader
 
