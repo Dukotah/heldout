@@ -178,6 +178,64 @@ def history(
         )
 
 
+@app.command("judge-calibrate")
+def judge_calibrate(
+    labeled: str = typer.Option(..., "--labeled", help="Path to a human-labeled YAML/JSON set."),
+    config: str = typer.Option("holdout.yaml", "--config", "-c"),
+) -> None:
+    """Measure how often the configured LLM judge agrees with human labels.
+
+    The labeled file is a list of items, each with `input`, `output`, a human
+    `label` (true/false or pass/fail), and optional `id`/`expect`. The grader in
+    your config must be `type: llm_judge`.
+    """
+    import json as _json
+    from pathlib import Path as _Path
+
+    import yaml as _yaml
+
+    from heldout.graders.llm_judge import LlmJudgeGrader, calibrate
+
+    cfg = load_config(config)
+    if cfg.grader.get("type") != "llm_judge":
+        _err("judge-calibrate requires grader.type: llm_judge in your config.")
+    grader = build_grader(cfg.grader)
+    if not isinstance(grader, LlmJudgeGrader):  # pragma: no cover - defensive
+        _err("Configured grader is not an LLM judge.")
+
+    p = _Path(labeled)
+    if not p.exists():
+        _err(f"Labeled set not found: {p}")
+    text = p.read_text()
+    items = _yaml.safe_load(text) if p.suffix in {".yaml", ".yml"} else _json.loads(text)
+    if not isinstance(items, list):
+        _err(f"{p}: expected a list of labeled items.")
+
+    try:
+        rep = calibrate(grader, items)
+    except Exception as e:  # noqa: BLE001
+        _err(f"Calibration failed: {e}")
+
+    typer.echo(f"Calibrated judge on {rep.n} labeled items:")
+    typer.echo(f"  raw agreement   {rep.agreement:.2%}")
+    typer.echo(f"  Cohen's kappa   {rep.kappa:+.3f}")
+    typer.echo(f"  judge pass rate {rep.judge_pass_rate:.2%}   human {rep.human_pass_rate:.2%}")
+    if rep.disagreements:
+        typer.echo(f"  disagreements ({len(rep.disagreements)}):")
+        for cid, h, j in rep.disagreements[:10]:
+            typer.echo(
+                f"    {cid}: human={'pass' if h else 'fail'} judge={'pass' if j else 'fail'}"
+            )
+    if rep.trustworthy:
+        typer.secho("\nJudge looks trustworthy on this set.", fg=typer.colors.GREEN)
+    else:
+        typer.secho(
+            "\nWARNING: low judge agreement. Do NOT trust this judge's verdicts as-is — "
+            "tighten the rubric, switch models, or grade these tasks another way.",
+            fg=typer.colors.RED,
+        )
+
+
 def main() -> None:
     app()
 

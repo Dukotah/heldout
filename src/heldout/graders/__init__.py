@@ -75,4 +75,12 @@ def build_grader(spec: dict[str, Any]) -> Grader:
         return RegexGrader()
     if kind == "numeric":
         return NumericGrader(spec.get("tolerance", 1e-6))
+    if kind == "llm_judge":
+        from heldout.graders.llm_judge import DEFAULT_JUDGE_MODEL, LlmJudgeGrader
+
+        return LlmJudgeGrader(
+            spec.get("rubric", ""),
+            model=spec.get("model", DEFAULT_JUDGE_MODEL),
+            temperature=spec.get("temperature", 0.0),
+        )
     raise GraderError(f"Unknown grader type: {kind!r}")
