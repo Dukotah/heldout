@@ -1,0 +1,106 @@
+name: "Heldout"
+description: "The fair exam for AI agents: run the holdout eval, comment the report on the PR, and gate CI on overfitting or regressions."
+author: "Copper Bay Tech"
+branding:
+  icon: "check-circle"
+  color: "blue"
+
+inputs:
+  config:
+    description: "Path to holdout.yaml (relative to working-directory)."
+    required: false
+    default: "holdout.yaml"
+  working-directory:
+    description: "Directory to run heldout from. Dataset paths in the config resolve relative to this."
+    required: false
+    default: "."
+  version:
+    description: "What to pip install. A PyPI spec like 'heldout' or 'heldout==0.1.0', or '.' to install from the checkout."
+    required: false
+    default: "heldout"
+  python-version:
+    description: "Python version to set up."
+    required: false
+    default: "3.11"
+  comment:
+    description: "Post the markdown report as a PR comment (true/false). Skipped automatically when there is no PR."
+    required: false
+    default: "true"
+  gate:
+    description: "Run `heldout gate` and fail the job on a nonzero exit (true/false)."
+    required: false
+    default: "true"
+  github-token:
+    description: "Token used to post the PR comment."
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  report:
+    description: "Path to the generated markdown report."
+    value: ${{ steps.run.outputs.report }}
+  passed:
+    description: "Whether the gate passed ('true'/'false'). Empty if the gate was skipped."
+    value: ${{ steps.gate.outputs.passed }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install heldout
+      shell: bash
+      run: python -m pip install --upgrade pip && python -m pip install "${{ inputs.version }}"
+
+    - name: Run the holdout eval (markdown report)
+      id: run
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: |
+        set -euo pipefail
+        heldout run --report md --no-record -c "${{ inputs.config }}" > heldout-report.md
+        echo "report=${{ inputs.working-directory }}/heldout-report.md" >> "$GITHUB_OUTPUT"
+        {
+          echo "## Heldout"
+          echo
+          cat heldout-report.md
+        } >> "$GITHUB_STEP_SUMMARY"
+
+    # Comment BEFORE the gate so the report is posted even when the gate fails
+    # the job. Skips silently when there is no PR context.
+    - name: Comment report on PR
+      if: ${{ inputs.comment == 'true' && github.event_name == 'pull_request' }}
+      uses: actions/github-script@v7
+      with:
+        github-token: ${{ inputs.github-token }}
+        script: |
+          const fs = require('fs');
+          const path = `${{ steps.run.outputs.report }}`;
+          const marker = '<!-- heldout-report -->';
+          const body = `${marker}\n${fs.readFileSync(path, 'utf8')}`;
+          const { owner, repo } = context.repo;
+          const issue_number = context.payload.pull_request.number;
+          const { data: comments } = await github.rest.issues.listComments({ owner, repo, issue_number });
+          const existing = comments.find(c => c.body && c.body.includes(marker));
+          if (existing) {
+            await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+          } else {
+            await github.rest.issues.createComment({ owner, repo, issue_number, body });
+          }
+
+    - name: Gate
+      id: gate
+      if: ${{ inputs.gate == 'true' }}
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: |
+        if heldout gate -c "${{ inputs.config }}"; then
+          echo "passed=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "passed=false" >> "$GITHUB_OUTPUT"
+          echo "::error::Heldout gate failed — the agent regressed, overfit, or turned brittle."
+          exit 1
+        fi

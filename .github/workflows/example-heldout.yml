@@ -1,0 +1,27 @@
+# Example: run the Heldout action against the bundled toy agent on every PR.
+# This both documents real usage and dogfoods the action in our own CI.
+name: example-heldout
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  exam:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write   # so the action can post the report comment
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run Heldout on the toy agent
+        uses: ./action
+        with:
+          # Install heldout from this checkout rather than PyPI.
+          version: "."
+          # The toy agent's dataset globs are relative to its own folder.
+          working-directory: examples/toy_agent
+          config: holdout.yaml
+          comment: "true"
+          gate: "true"
