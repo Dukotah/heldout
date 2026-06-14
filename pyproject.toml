@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "holdout"
+name = "heldout"
 version = "0.1.0"
 description = "The fair exam for AI agents: tells you whether your agent generalized or just memorized its test cases."
 readme = "README.md"
@@ -23,10 +23,10 @@ html = []   # self-contained HTML report (Phase 4)
 dev = ["pytest>=8.0", "ruff>=0.5"]
 
 [project.scripts]
-holdout = "holdout.cli:app"
+heldout = "heldout.cli:app"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/holdout"]
+packages = ["src/heldout"]
 
 [tool.ruff]
 line-length = 100

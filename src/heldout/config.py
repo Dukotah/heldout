@@ -8,7 +8,7 @@ from typing import Any
 import yaml
 from pydantic import BaseModel, Field, ValidationError
 
-from holdout.metrics import Thresholds
+from heldout.metrics import Thresholds
 
 
 class SplitCfg(BaseModel):

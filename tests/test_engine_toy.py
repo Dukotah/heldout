@@ -23,8 +23,8 @@ def in_toy(monkeypatch):
 
 
 def _run(cfg_name):
-    from holdout.cli import _execute
-    from holdout.config import load_config
+    from heldout.cli import _execute
+    from heldout.config import load_config
 
     cfg = load_config(cfg_name)
     return _execute(cfg, perturb=True, workers=1)

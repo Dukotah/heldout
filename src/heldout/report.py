@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import json
 
-from holdout.engine import RunResult
-from holdout.metrics import VERDICT_BLURB
+from heldout.engine import RunResult
+from heldout.metrics import VERDICT_BLURB
 
 _VERDICT_TAG = {
     "generalized": "PASS  generalized",
@@ -23,7 +23,7 @@ def render_terminal(run: RunResult) -> str:
     m = run.metrics
     lines = []
     lines.append("=" * 56)
-    lines.append("  HOLDOUT REPORT")
+    lines.append("  HELDOUT REPORT")
     lines.append("=" * 56)
     lines.append(f"  seen        {_pct(m.score_seen)}   ({m.n_seen} cases)")
     lines.append(f"  holdout     {_pct(m.score_holdout)}   ({m.n_holdout} cases)")
@@ -48,7 +48,7 @@ def render_terminal(run: RunResult) -> str:
 
 def render_markdown(run: RunResult) -> str:
     m = run.metrics
-    out = ["## Holdout report", ""]
+    out = ["## Heldout report", ""]
     out.append("| split | score | cases |")
     out.append("|---|---|---|")
     out.append(f"| seen | {_pct(m.score_seen)} | {m.n_seen} |")

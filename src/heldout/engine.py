@@ -5,12 +5,12 @@ from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 
-from holdout.adapters import Adapter, AdapterError
-from holdout.dataset import Case, Dataset
-from holdout.graders import Grader
-from holdout.metrics import Metrics, Thresholds, verdict
-from holdout.perturbations import Perturbation, perturb_cases
-from holdout.split import split
+from heldout.adapters import Adapter, AdapterError
+from heldout.dataset import Case, Dataset
+from heldout.graders import Grader
+from heldout.metrics import Metrics, Thresholds, verdict
+from heldout.perturbations import Perturbation, perturb_cases
+from heldout.split import split
 
 
 @dataclass

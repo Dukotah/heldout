@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from holdout.engine import RunResult
-from holdout.store import RunRow
+from heldout.engine import RunResult
+from heldout.store import RunRow
 
 
 @dataclass

@@ -1,7 +1,7 @@
-from holdout.engine import RunResult
-from holdout.gate import evaluate_gate
-from holdout.metrics import Metrics, Thresholds, verdict
-from holdout.store import RunRow
+from heldout.engine import RunResult
+from heldout.gate import evaluate_gate
+from heldout.metrics import Metrics, Thresholds, verdict
+from heldout.store import RunRow
 
 
 def mk(seen, hold, pert=None, n_hold=10):

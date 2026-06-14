@@ -1,4 +1,4 @@
-"""Toy agents for demonstrating Holdout.
+"""Toy agents for demonstrating Heldout.
 
 Tasks are simple, deterministic string operations:
     "add: 2 3"      -> "5"
@@ -8,10 +8,10 @@ Tasks are simple, deterministic string operations:
 `good_agent` actually solves the task, so it generalizes.
 
 `overfit_agent` simulates a developer who tuned against the visible test set:
-it loads the dataset, recomputes the SAME deterministic split Holdout uses, and
+it loads the dataset, recomputes the SAME deterministic split Heldout uses, and
 memorizes the answers to the SEEN cases only. On anything else (the holdout
 split) it falls back to a wrong default. This produces a large overfit gap --
-exactly the failure Holdout is designed to catch.
+exactly the failure Heldout is designed to catch.
 """
 
 from __future__ import annotations
@@ -53,8 +53,8 @@ _MEMORY: dict[str, str] | None = None
 
 def _build_memory() -> dict[str, str]:
     # The "leaked exam": memorize only the SEEN split's answers.
-    from holdout.dataset import load_dataset
-    from holdout.split import export_seen
+    from heldout.dataset import load_dataset
+    from heldout.split import export_seen
 
     ds = load_dataset(["cases/*.yaml"], base_dir=_HERE)
     seen = export_seen(ds.cases(), seed=42, holdout_fraction=0.30)

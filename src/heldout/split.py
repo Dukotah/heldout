@@ -9,7 +9,7 @@ from __future__ import annotations
 import hashlib
 import warnings
 
-from holdout.dataset import Case
+from heldout.dataset import Case
 
 _BUCKETS = 10_000
 
@@ -36,7 +36,7 @@ def split(
         (holdout if is_holdout(c.id, seed, holdout_fraction) else seen).append(c)
     if len(holdout) < min_holdout:
         warnings.warn(
-            f"Holdout split has only {len(holdout)} cases (< {min_holdout}); "
+            f"holdout split has only {len(holdout)} cases (< {min_holdout}); "
             "results may be inconclusive. Add more cases or raise the holdout fraction.",
             stacklevel=2,
         )

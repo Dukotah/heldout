@@ -1,4 +1,4 @@
-"""Holdout command-line interface."""
+"""Heldout command-line interface."""
 
 from __future__ import annotations
 
@@ -7,20 +7,20 @@ from pathlib import Path
 
 import typer
 
-from holdout import __version__, scaffold
-from holdout.adapters import build_adapter
-from holdout.config import Config, ConfigError, load_config
-from holdout.dataset import load_dataset
-from holdout.engine import RunResult, run_eval
-from holdout.gate import evaluate_gate
-from holdout.graders import build_grader
-from holdout.perturbations import build_perturbations
-from holdout.report import render
-from holdout.store import Store
+from heldout import __version__, scaffold
+from heldout.adapters import build_adapter
+from heldout.config import Config, ConfigError, load_config
+from heldout.dataset import load_dataset
+from heldout.engine import RunResult, run_eval
+from heldout.gate import evaluate_gate
+from heldout.graders import build_grader
+from heldout.perturbations import build_perturbations
+from heldout.report import render
+from heldout.store import Store
 
 app = typer.Typer(
     add_completion=False,
-    help="Holdout: the fair exam for AI agents. Tells you if your agent generalized "
+    help="Heldout: the fair exam for AI agents. Tells you if your agent generalized "
     "or just memorized its test cases.",
 )
 
@@ -51,7 +51,7 @@ def _execute(cfg: Config, *, perturb: bool, workers: int | None) -> RunResult:
 
 @app.command()
 def version() -> None:
-    """Print the Holdout version."""
+    """Print the Heldout version."""
     typer.echo(__version__)
 
 
@@ -66,7 +66,7 @@ def init(directory: str = typer.Argument(".", help="Where to scaffold.")) -> Non
     cfg.write_text(scaffold.CONFIG_TEMPLATE)
     (base / "cases" / "example.yaml").write_text(scaffold.EXAMPLE_CASES)
     (base / "my_agent.py").write_text(scaffold.EXAMPLE_AGENT)
-    typer.secho("Scaffolded Holdout project:", fg=typer.colors.GREEN)
+    typer.secho("Scaffolded Heldout project:", fg=typer.colors.GREEN)
     for f in ("holdout.yaml", "cases/example.yaml", "my_agent.py"):
         typer.echo(f"  {base / f}")
     typer.echo("\nNext: `holdout run`")

@@ -1,5 +1,5 @@
-from holdout.dataset import Case
-from holdout.perturbations import IrrelevantContext, Reorder, Whitespace
+from heldout.dataset import Case
+from heldout.perturbations import IrrelevantContext, Reorder, Whitespace
 
 
 def test_irrelevant_context_preserves_expect():

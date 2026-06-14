@@ -1,5 +1,5 @@
-from holdout.dataset import Case
-from holdout.graders import ContainsGrader, ExactGrader, NumericGrader, RegexGrader
+from heldout.dataset import Case
+from heldout.graders import ContainsGrader, ExactGrader, NumericGrader, RegexGrader
 
 
 def c(expect):

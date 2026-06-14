@@ -1,5 +1,5 @@
-from holdout.dataset import Case
-from holdout.split import is_holdout, split
+from heldout.dataset import Case
+from heldout.split import is_holdout, split
 
 
 def _cases(n):

@@ -1,4 +1,4 @@
-"""Graders: how Holdout scores an agent's output against a case."""
+"""Graders: how Heldout scores an agent's output against a case."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import Any
 
-from holdout.dataset import Case
+from heldout.dataset import Case
 
 
 @dataclass

@@ -1,12 +1,12 @@
-# Holdout
+# Heldout
 
-**The fair exam for AI agents.** Holdout tells you whether your agent actually *generalized* — or just *memorized the test cases you tuned it against*.
+**The fair exam for AI agents.** Heldout tells you whether your agent actually *generalized* — or just *memorized the test cases you tuned it against*.
 
-Most teams evaluate an agent on a handful of cases they also used while building it, watch them go green, and ship. That proves almost nothing: it's a student who saw the exam the night before. Holdout hides part of your cases (the **holdout** split), runs your agent on those plus harmless variations, and reports an **overfit gap** — the honest difference between "looks done" and "is done." Then it remembers your last good run and **gates CI** so a regression can't ship.
+Most teams evaluate an agent on a handful of cases they also used while building it, watch them go green, and ship. That proves almost nothing: it's a student who saw the exam the night before. Heldout hides part of your cases (the **holdout** split), runs your agent on those plus harmless variations, and reports an **overfit gap** — the honest difference between "looks done" and "is done." Then it remembers your last good run and **gates CI** so a regression can't ship.
 
 ```
 ================================================
-  HOLDOUT REPORT
+  HELDOUT REPORT
 ================================================
   seen         100.0%   (28 cases)
   holdout        8.3%   (12 cases)
@@ -19,23 +19,23 @@ Most teams evaluate an agent on a handful of cases they also used while building
 ================================================
 ```
 
-That's Holdout catching an agent that aced its own test suite and would have face-planted in production.
+That's Heldout catching an agent that aced its own test suite and would have face-planted in production.
 
 ## Install
 
 ```bash
-pip install holdout
+pip install heldout
 ```
 
 ## Quickstart
 
 ```bash
-holdout init          # scaffolds holdout.yaml, an example dataset, and an agent
-holdout run           # runs the fair exam and prints the report
-holdout gate          # same, but exits nonzero if it overfits or regresses (for CI)
+heldout init          # scaffolds holdout.yaml, an example dataset, and an agent
+heldout run           # runs the fair exam and prints the report
+heldout gate          # same, but exits nonzero if it overfits or regresses (for CI)
 ```
 
-Point Holdout at your agent by editing `holdout.yaml`:
+Point Heldout at your agent by editing `holdout.yaml`:
 
 ```yaml
 adapter:
@@ -62,8 +62,8 @@ split:
 
 ```bash
 cd examples/toy_agent
-holdout run -c holdout.yaml           # a generalizing agent -> PASS
-holdout run -c holdout.overfit.yaml   # an agent that "studied the seen split" -> caught
+heldout run -c holdout.yaml           # a generalizing agent -> PASS
+heldout run -c holdout.overfit.yaml   # an agent that "studied the seen split" -> caught
 ```
 
 ## Status

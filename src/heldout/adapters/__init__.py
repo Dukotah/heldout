@@ -1,4 +1,4 @@
-"""Adapters: how Holdout calls the agent under test."""
+"""Adapters: how Heldout calls the agent under test."""
 
 from __future__ import annotations
 

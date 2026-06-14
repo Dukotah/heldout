@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-CONFIG_TEMPLATE = """# Holdout configuration.
+CONFIG_TEMPLATE = """# Heldout configuration.
 adapter:
-  # How Holdout calls your agent. Options: callable | shell
+  # How Heldout calls your agent. Options: callable | shell
   type: shell
   command: "python my_agent.py"   # reads input on stdin, prints output on stdout
 dataset:
