@@ -1,0 +1,120 @@
+- id: rev-001
+  input: 'reverse: hello'
+  expect: olleh
+- id: rev-002
+  input: 'reverse: agent'
+  expect: tnega
+- id: rev-003
+  input: 'reverse: holdout'
+  expect: tuodloh
+- id: rev-004
+  input: 'reverse: sonoma'
+  expect: amonos
+- id: rev-005
+  input: 'reverse: copper'
+  expect: reppoc
+- id: rev-006
+  input: 'reverse: python'
+  expect: nohtyp
+- id: rev-007
+  input: 'reverse: verify'
+  expect: yfirev
+- id: rev-008
+  input: 'reverse: exam'
+  expect: maxe
+- id: rev-009
+  input: 'reverse: robust'
+  expect: tsubor
+- id: rev-010
+  input: 'reverse: signal'
+  expect: langis
+- id: rev-011
+  input: 'reverse: ocean'
+  expect: naeco
+- id: rev-012
+  input: 'reverse: marina'
+  expect: aniram
+- id: rev-013
+  input: 'reverse: ember'
+  expect: rebme
+- id: rev-014
+  input: 'reverse: quartz'
+  expect: ztrauq
+- id: rev-015
+  input: 'reverse: lumen'
+  expect: nemul
+- id: rev-016
+  input: 'reverse: draft'
+  expect: tfard
+- id: rev-017
+  input: 'reverse: vector'
+  expect: rotcev
+- id: rev-018
+  input: 'reverse: tensor'
+  expect: rosnet
+- id: rev-019
+  input: 'reverse: kernel'
+  expect: lenrek
+- id: rev-020
+  input: 'reverse: syntax'
+  expect: xatnys
+- id: up-021
+  input: 'upper: hello'
+  expect: HELLO
+- id: up-022
+  input: 'upper: agent'
+  expect: AGENT
+- id: up-023
+  input: 'upper: holdout'
+  expect: HOLDOUT
+- id: up-024
+  input: 'upper: sonoma'
+  expect: SONOMA
+- id: up-025
+  input: 'upper: copper'
+  expect: COPPER
+- id: up-026
+  input: 'upper: python'
+  expect: PYTHON
+- id: up-027
+  input: 'upper: verify'
+  expect: VERIFY
+- id: up-028
+  input: 'upper: exam'
+  expect: EXAM
+- id: up-029
+  input: 'upper: robust'
+  expect: ROBUST
+- id: up-030
+  input: 'upper: signal'
+  expect: SIGNAL
+- id: up-031
+  input: 'upper: ocean'
+  expect: OCEAN
+- id: up-032
+  input: 'upper: marina'
+  expect: MARINA
+- id: up-033
+  input: 'upper: ember'
+  expect: EMBER
+- id: up-034
+  input: 'upper: quartz'
+  expect: QUARTZ
+- id: up-035
+  input: 'upper: lumen'
+  expect: LUMEN
+- id: up-036
+  input: 'upper: draft'
+  expect: DRAFT
+- id: up-037
+  input: 'upper: vector'
+  expect: VECTOR
+- id: up-038
+  input: 'upper: tensor'
+  expect: TENSOR
+- id: up-039
+  input: 'upper: kernel'
+  expect: KERNEL
+- id: up-040
+  input: 'upper: syntax'
+  expect: SYNTAX

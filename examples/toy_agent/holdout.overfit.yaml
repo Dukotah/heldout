@@ -1,0 +1,22 @@
+# Demo config: the MEMORIZER agent (studied the seen split). Holdout should catch it.
+adapter:
+  type: callable
+  target: "agent:overfit_agent"
+dataset:
+  paths: ["cases/*.yaml"]
+grader:
+  type: exact
+perturbations:
+  - irrelevant_context
+split:
+  seed: 42
+  holdout: 0.30
+run:
+  workers: 4
+storage:
+  db_path: ".holdout/runs-overfit.db"
+thresholds:
+  overfit_gap: 0.15
+  brittleness: 0.20
+  regression_tolerance: 0.05
+  min_holdout_cases: 5
