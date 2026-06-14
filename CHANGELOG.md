@@ -31,5 +31,5 @@ answer about whether an agent generalized.
 - **Docs & examples** — quickstart, concepts, and recipes; a bundled toy agent
   (with an overfit twin) and a calculator example.
 
-[Unreleased]: https://github.com/copperbaytech/heldout/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/copperbaytech/heldout/releases/tag/v0.1.0
+[Unreleased]: https://github.com/Dukotah/heldout/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Dukotah/heldout/releases/tag/v0.1.0

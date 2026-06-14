@@ -9,7 +9,7 @@ description = "The fair exam for AI agents: tells you whether your agent general
 readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"
-authors = [{ name = "Copper Bay Tech" }]
+authors = [{ name = "Dukotah Hutcheon" }]
 keywords = ["ai", "agents", "evaluation", "overfitting", "llm", "testing", "ci"]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -32,11 +32,11 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/copperbaytech/heldout"
-Repository = "https://github.com/copperbaytech/heldout"
-Documentation = "https://github.com/copperbaytech/heldout/tree/main/docs"
-Issues = "https://github.com/copperbaytech/heldout/issues"
-Changelog = "https://github.com/copperbaytech/heldout/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/Dukotah/heldout"
+Repository = "https://github.com/Dukotah/heldout"
+Documentation = "https://github.com/Dukotah/heldout/tree/main/docs"
+Issues = "https://github.com/Dukotah/heldout/issues"
+Changelog = "https://github.com/Dukotah/heldout/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 judge = ["anthropic>=0.40"]  # default LLM-judge backend (Anthropic Messages API)

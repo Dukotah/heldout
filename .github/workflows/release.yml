@@ -5,7 +5,7 @@
 # this workflow as a trusted publisher on PyPI:
 #
 #   PyPI -> your project -> Settings -> Publishing -> Add a new pending publisher
-#     Owner:            copperbaytech
+#     Owner:            Dukotah
 #     Repository name:  heldout
 #     Workflow name:    release.yml
 #     Environment name: pypi

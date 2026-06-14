@@ -1,6 +1,6 @@
 # Heldout GitHub Action
 
-Run the [Heldout](https://github.com/copperbaytech/heldout) fair-exam eval in
+Run the [Heldout](https://github.com/Dukotah/heldout) fair-exam eval in
 CI: it runs the holdout eval, posts the markdown report as a PR comment, and
 **fails the job** when your agent regresses, overfits, or turns brittle.
 
@@ -18,7 +18,7 @@ jobs:
       pull-requests: write   # needed to post the report comment
     steps:
       - uses: actions/checkout@v4
-      - uses: copperbaytech/heldout/action@v0
+      - uses: Dukotah/heldout/action@v0
         with:
           config: holdout.yaml
 ```

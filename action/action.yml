@@ -1,6 +1,6 @@
 name: "Heldout"
 description: "The fair exam for AI agents: run the holdout eval, comment the report on the PR, and gate CI on overfitting or regressions."
-author: "Copper Bay Tech"
+author: "Dukotah Hutcheon"
 branding:
   icon: "check-circle"
   color: "blue"

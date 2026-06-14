@@ -6,7 +6,7 @@ sizes are welcome — especially new graders and perturbations.
 ## Development setup
 
 ```bash
-git clone https://github.com/copperbaytech/heldout
+git clone https://github.com/Dukotah/heldout
 cd heldout
 pip install -e ".[dev]"     # or: uv pip install -e ".[dev]"
 ```

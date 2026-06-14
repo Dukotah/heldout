@@ -3,7 +3,7 @@
 > **Your agent passed its tests. So did the student who saw the exam the night before.**
 
 [![PyPI](https://img.shields.io/pypi/v/heldout.svg)](https://pypi.org/project/heldout/)
-[![CI](https://github.com/copperbaytech/heldout/actions/workflows/ci.yml/badge.svg)](https://github.com/copperbaytech/heldout/actions/workflows/ci.yml)
+[![CI](https://github.com/Dukotah/heldout/actions/workflows/ci.yml/badge.svg)](https://github.com/Dukotah/heldout/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 **The fair exam for AI agents.** Heldout tells you whether your agent actually *generalized* — or just *memorized the test cases you tuned it against*.

@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Question or discussion
-    url: https://github.com/copperbaytech/heldout/discussions
+    url: https://github.com/Dukotah/heldout/discussions
     about: For usage questions and ideas, please start a discussion.
   - name: Security report
-    url: https://github.com/copperbaytech/heldout/security/advisories/new
+    url: https://github.com/Dukotah/heldout/security/advisories/new
     about: Report a vulnerability privately rather than opening a public issue.
